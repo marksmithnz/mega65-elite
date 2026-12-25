@@ -1,0 +1,14 @@
+# Made by build.py
+build-output/
+*.prg
+*.d81
+
+# These belong to other people: see README.md for where to get them
+elite-source-code-commodore-64/
+beebasm*
+*.rom
+*.ROM
+
+__pycache__/
+.DS_Store
+Thumbs.db

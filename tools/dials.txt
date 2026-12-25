@@ -1,0 +1,13 @@
+# What to change in the C64's dashboard, so it has none of the things that the game draws: offset, then the new bytes
+547 5C
+577 00
+897 00
+1114 00 30 72
+1688 00 00 00 00 00 00 00 00
+1824 00 00 00 00 00 00 00 00
+1969 00 00 00 00 00
+1977 00 00 00 00 00
+1985 00 00 00 00 00
+1993 00 00 00 00 00
+2008 00 00
+2144 00 00
