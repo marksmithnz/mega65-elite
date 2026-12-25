@@ -91,6 +91,6 @@ unofficial fan project, made for fun. It isn't connected with, or endorsed by, a
 
 The original source comes without a licence, and its README asks people not to do more than read and fork it. That's why it isn't
 included here, and why there is no licence file: some of the new code is a modified version of the original's, so it isn't
-all ours to license. **Please don't share the finished `.prg` or `.d81` files**, as they contain the whole game.
+all ours to license. The ready-to-run files on the Releases page are free and non-commercial, and will be removed if the rights holders ask.
 
 If you own any part of this and would like something changed or removed, please open an issue.
