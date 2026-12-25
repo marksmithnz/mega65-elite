@@ -663,5 +663,7 @@ for n,k in (('CODIALS',2248),('DATE4',256)):     # the C64's dashboard is never 
 m=list(re.finditer(r'^ SAVE "3-assembled-output/COMLOD',l,re.M))[0]
 l=l[:m.start()]+F('loader.asm')+"\n ASSERT P% <= $CFF0      \\ See hook in elite-m65-high.asm\n\n"+l[m.start():]
 l=quiet(l,'EQUB $38, $35, $25'); l=quiet(l,'EQUB $33, $8D, $49').replace(' SKIP 256                \\ These bytes are unused\n','')
+q=re.findall(r'^ CLI .*\n',l,re.M); assert len(q)==1; l=l.replace(q[0],'                        \\ Interrupts stay off. The KERNAL is paged in, and\n                        \\ it knows nothing about a MEGA65\n')
+q=re.findall(r'^ LDA #(?:0|BLACK)\b.*\n(?:^ *;.*\n)*^ STA VIC\+\$20.*\n',l,re.M); assert len(q)==1,q; l=l.replace(q[0],q[0].replace(re.match(r' LDA #\w+',q[0])[0],' LDA #8 ',1))
 assert l.count(' JMP $CE0E ')==1; l=l.replace(' JMP $CE0E ',' JMP $CFF0 ')
 save('elite-loader.asm',l)

@@ -243,6 +243,7 @@ ENDMACRO
  STA $D058
  LDA #0
  STA $D059
+ STA $D020              \ We've made it, so the border can be black from now on
  STA $D060
  STA $D063
  STA $D064

@@ -37,7 +37,11 @@
 
 .start
 
+ LDA #5                 \ The border is green while we make the planets,
+ STA $D020
  JSR PLANETGEN
+ LDA #3                 \ and then cyan
+ STA $D020
  JSR expand
  JSR make               \ The station
  JSR bay                \ The docking bay, which is made from that
@@ -47,6 +51,10 @@
  LDA #$70
  JSR hue                \ The Cobra
  LDA #$10               \ And the pirates' one
+ JSR hue
+ LDA #4                 \ And purple for the rest of the unpacking
+ STA $D020
+ RTS
 
 .hue
 

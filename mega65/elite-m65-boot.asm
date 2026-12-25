@@ -50,7 +50,9 @@
  STA $D02F
  LDA #$53
  STA $D02F
- LDA #65                \ 40 MHz
+ LDA #$2F               \ Make sure that we're in control of $01
+ STA $00
+ LDA #65                \ 40 MHz. This isn't enough on its own, see below
  STA $00
  LDA #$35               \ No ROMs, just I/O
  STA $01
@@ -64,12 +66,18 @@
  LDA $DD0D
  LDA #$FF
  STA $D019
- LDA $D06F              \ PAL, 50 Hz
+ LDA #0                 \ Turn off the things that can cause interrupts on a real MEGA65,
+ STA $D697              \ but not in Xemu: the hardware IEC controller,
+ STA $D6E1              \ the Ethernet controller
+ STA $D0E0              \ and the buffered UARTs
+ LDA $D06F              \ PAL, 50 Hz. Leave it alone if that's what we have already
+ BPL gopal
  AND #%01111111
  STA $D06F
- LDA #0                 \ Turn off the new video modes. This also turns off the other
- STA $D054              \ ways of making the CPU go faster, so that $00 is in control
- STA $D031
+.gopal
+ LDA #%01000000         \ Turn off the new video modes, and ask for 40 MHz here as well.
+ STA $D054              \ On a real MEGA65, using the IEC bus can cancel what we did with
+ STA $D031              \ $00. If these two bits are clear then we'd be left with 1 MHz
  LDA $D05D
  ORA #%10000000
  STA $D05D
@@ -77,8 +85,13 @@
  STA $D05E
  STA $D058
  LDA #0
- STA $D059
+ STA $D7F1              \ Don't slow down for the IEC bus, and let go of its lines
+ LDA #%00000011
+ STA $DD00
+ LDA #6                 \ The border shows how far we've got: see docs/HARDWARE.md
  STA $D020
+ LDA #0
+ STA $D059
  STA $D021
  STA $D015
  LDA #$0B               \ Blank the screen

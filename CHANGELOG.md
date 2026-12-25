@@ -1,5 +1,16 @@
 # Changes
 
+## 0.2.1
+
+For real MEGA65s. Version 0.2 was reported to stay black after starting on an R3A and an R6, although it ran in Xemu. This hasn't
+been confirmed as fixed yet: see [docs/HARDWARE.md](docs/HARDWARE.md)
+* Asks for 40 MHz in the VIC's registers as well as with address 0. On real hardware, activity on the IEC bus can cancel the
+  second of those, which would have left the game unpacking itself at 1 MHz
+* Lets go of the IEC bus, and turns off interrupts from the Ethernet, UART and IEC controllers
+* No longer lets interrupts happen while the C64's KERNAL is paged in
+* Only switches to PAL if the MEGA65 isn't using it already
+* The border changes colour as the game unpacks itself, so you can see that it's working, or where it stopped
+
 ## 0.2
 
 New

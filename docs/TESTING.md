@@ -18,7 +18,7 @@ The scripts depend on a patched copy of Xemu, so they aren't included. It has al
 
 ## What hasn't been tested
 
-* A real MEGA65. The unpacker, DMA lists and disk code are the most likely to behave differently
+* A real MEGA65, other than reports that 0.2 stayed black. See [HARDWARE.md](HARDWARE.md)
 * A real floppy disk
 * Playing for a long time: missions, all of the galaxies, and the rarer ships
 

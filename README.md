@@ -45,8 +45,8 @@ In [Xemu](https://github.com/lgblgblgb/xemu), either of these:
     xmega65 -8 commanders.d81 -prg elite65.prg
     xmega65 -8 elite65.d81 -autoload
 
-Or drop `elite65.prg` onto the Xemu window and choose "Run/inject as PRG". You don't need C64 mode. The screen is black for a
-few seconds, while the game unpacks itself and makes its textures.
+Or drop `elite65.prg` onto the Xemu window and choose "Run/inject as PRG". You don't need C64 mode. It takes about ten
+seconds to start, while the game unpacks itself and makes its textures. The border changes colour as it goes.
 
 ## Keys
 
@@ -67,7 +67,8 @@ Save on `commanders.d81` rather than `elite65.d81`, as the build makes a new `el
 
 ## Known limits
 
-* It hasn't been tried on a real MEGA65, only in Xemu. If you try it, please say how it goes.
+* Version 0.2 stayed black on real MEGA65s. Version 0.2.1 has changes that should help, but has only been tried in Xemu so far.
+  If you try it, please say how it goes: [docs/HARDWARE.md](docs/HARDWARE.md) says what to look for.
 * PAL (50 Hz) only. The game switches the MEGA65 to PAL when it starts.
 * It can drop to 25 frames a second when several Cobras are close, or when a station and a planet are both close.
 * Only stations and Cobra Mk IIIs have textures so far. Ships in the mission briefing and game over screens are still wireframes.
@@ -82,6 +83,7 @@ Save on `commanders.d81` rather than `elite65.d81`, as the build makes a new `el
 | [docs/BUILDING.md](docs/BUILDING.md) | Building it, and changing textures, colours and planets |
 | [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | How the graphics, timing and sound work |
 | [docs/MEMORY-MAP.md](docs/MEMORY-MAP.md) | What is where in memory, and how much room is left |
+| [docs/HARDWARE.md](docs/HARDWARE.md) | Trying it on a real MEGA65, and what to report |
 | [docs/TESTING.md](docs/TESTING.md) | What has been tested, and what to check after a change |
 
 ## Whose is this?
